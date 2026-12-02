@@ -143,7 +143,7 @@ func (r *partnerRepository) FindInvoice(id uuid.UUID) (*models.PartnerInvoice, e
 }
 func (r *partnerRepository) ListInvoices(partnerID *uuid.UUID) ([]models.PartnerInvoice, error) {
 	var rows []models.PartnerInvoice
-	q := r.db.Preload("Lines")
+	q := r.db.Preload("Lines").Preload("Payments")
 	if partnerID != nil {
 		q = q.Where("partner_id = ?", *partnerID)
 	}
