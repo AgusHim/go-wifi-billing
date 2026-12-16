@@ -13,6 +13,7 @@
 /dist/
 /tmp/
 /coverage/
+/backups/
 /vendor/
 
 # Go workspace files
@@ -38,6 +39,7 @@ Thumbs.db
 .env
 .env.local
 .env.*
+!.env.example
 
 # Compiled objects
 *.a

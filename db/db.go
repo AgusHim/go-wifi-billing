@@ -2,6 +2,12 @@ package db
 
 import (
 	"errors"
+	"fmt"
+	"net"
+	"net/url"
+	"os"
+	"strconv"
+	"strings"
 
 	"gorm.io/driver/postgres"
 	"gorm.io/driver/sqlite"
@@ -9,6 +15,37 @@ import (
 
 	"github.com/Agushim/go_wifi_billing/models"
 )
+
+// PostgresURLFromEnv uses an explicit URL, or builds one from the DB_ variables
+// supplied by Docker Compose. Empty DB_HOST preserves the local SQLite fallback.
+func PostgresURLFromEnv() (string, error) {
+	if dsn := strings.TrimSpace(os.Getenv("POSTGRES_URL")); dsn != "" {
+		return dsn, nil
+	}
+	host := strings.TrimSpace(os.Getenv("DB_HOST"))
+	if host == "" {
+		return "", nil
+	}
+	user := os.Getenv("DB_USER")
+	password := os.Getenv("DB_PASSWORD")
+	database := os.Getenv("DB_NAME")
+	port := os.Getenv("DB_PORT")
+	if user == "" || password == "" || database == "" || port == "" {
+		return "", errors.New("DB_USER, DB_PASSWORD, DB_NAME, dan DB_PORT wajib diisi saat DB_HOST diatur")
+	}
+	portNumber, err := strconv.Atoi(port)
+	if err != nil || portNumber < 1 || portNumber > 65535 {
+		return "", fmt.Errorf("DB_PORT tidak valid: %s", port)
+	}
+	u := url.URL{
+		Scheme:   "postgres",
+		User:     url.UserPassword(user, password),
+		Host:     net.JoinHostPort(host, port),
+		Path:     "/" + database,
+		RawQuery: "sslmode=disable",
+	}
+	return u.String(), nil
+}
 
 func InitDB(postgresDsn string) (*gorm.DB, error) {
 	var dialector gorm.Dialector

@@ -21,7 +21,10 @@ func main() {
 	if err != nil {
 		log.Fatal("Error loading .env file")
 	}
-	dsn := os.Getenv("POSTGRES_URL")
+	dsn, err := db.PostgresURLFromEnv()
+	if err != nil {
+		log.Fatalf("invalid database configuration: %v", err)
+	}
 	log.Printf("database_configured: %t", dsn != "")
 
 	midtrans_server := os.Getenv("MIDTRANS_SERVER_KEY")

@@ -2,6 +2,7 @@
 
 ## Backup
 
+- Untuk dump SQL `.sql.gz` yang dikirim ke Telegram, lihat [disaster-backup.md](disaster-backup.md).
 - PostgreSQL: jalankan `pg_dump --format=custom --file=wifi_billing_$(date +%Y%m%d%H%M).dump "$POSTGRES_DSN"` dari host yang memiliki akses database.
 - Simpan minimal 7 backup harian, 4 backup mingguan, dan 12 backup bulanan.
 - Simpan file backup di storage terpisah dari server aplikasi.

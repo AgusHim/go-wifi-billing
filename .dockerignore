@@ -9,6 +9,7 @@ main
 /build
 /dist
 /tmp
+/backups
 *.log
 
 # Vendor (if using Go modules)
