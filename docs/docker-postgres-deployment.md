@@ -8,7 +8,7 @@ Compose menghubungkan aplikasi dan backup ke container `nexabill-db-1` melalui j
    docker inspect nexabill-db-1 --format '{{range $name, $_ := .NetworkSettings.Networks}}{{println $name}}{{end}}'
    ```
 
-2. Di `.env`, set `POSTGRES_DOCKER_NETWORK` ke nama jaringan hasil perintah tersebut. Isi `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, dan `POSTGRES_PORT=5432` sesuai database di container itu. Kosongkan `POSTGRES_URL`; jika diisi, nilainya akan diprioritaskan. Set `APP_PORT=8081` bila port host 8080 sudah dipakai.
+2. Di `.env`, set `POSTGRES_DOCKER_NETWORK` ke nama jaringan hasil perintah tersebut. Isi `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, dan `POSTGRES_PORT=5432` sesuai database di container itu. Kosongkan `POSTGRES_URL`; jika diisi, nilainya akan diprioritaskan. Set `INITIAL_OWNER_EMAIL` ke email tepat satu pengguna aktif yang memang akan menjadi owner. Set `APP_PORT=8081` bila port host 8080 sudah dipakai.
 3. Pastikan user `radius_user` dan database `cantika` benar-benar ada di `nexabill-db-1` sebelum menjalankan migrasi aplikasi.
 4. Jalankan `docker compose up -d --build --force-recreate app`, lalu periksa `docker compose logs --tail=50 app` dan `curl -i http://127.0.0.1:8081/`. Respons HTTP 404 pada `/` tetap membuktikan aplikasi dapat diakses.
 
