@@ -12,7 +12,7 @@ Di host, pasang `pg_dump` yang versinya sama atau lebih baru dari server Postgre
 go run ./cmd/disaster-backup
 ```
 
-Dengan Docker Compose, backup memakai PostgreSQL yang terpasang di host melalui `host.docker.internal`. Jika `POSTGRES_URL` diisi, nilainya harus menunjuk ke database tujuan yang sama. Jalankan satu backup:
+Dengan Docker Compose, backup memakai container `nexabill-db-1` melalui jaringan `POSTGRES_DOCKER_NETWORK`. Jika `POSTGRES_URL` diisi, nilainya harus menunjuk ke database tujuan yang sama. Jalankan satu backup:
 
 ```sh
 docker compose --profile backup run --rm backup

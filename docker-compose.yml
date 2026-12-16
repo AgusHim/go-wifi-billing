@@ -5,10 +5,12 @@ services:
     restart: always
     ports:
       - "${APP_PORT}:8080"
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
+    networks:
+      - default
+      - postgres_shared
     environment:
-      - DB_HOST=host.docker.internal
+      - PORT=8080
+      - DB_HOST=nexabill-db-1
       - DB_USER=${POSTGRES_USER}
       - DB_PASSWORD=${POSTGRES_PASSWORD}
       - DB_NAME=${POSTGRES_DB}
@@ -29,11 +31,12 @@ services:
   backup:
     profiles: ["backup"]
     build: .
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
+    networks:
+      - default
+      - postgres_shared
     environment:
       - POSTGRES_URL=${POSTGRES_URL:-}
-      - DB_HOST=host.docker.internal
+      - DB_HOST=nexabill-db-1
       - DB_USER=${POSTGRES_USER}
       - DB_PASSWORD=${POSTGRES_PASSWORD}
       - DB_NAME=${POSTGRES_DB}
@@ -44,3 +47,8 @@ services:
     volumes:
       - ./backups:/backups
     command: ./disaster-backup
+
+networks:
+  postgres_shared:
+    external: true
+    name: ${POSTGRES_DOCKER_NETWORK:-nexabill_default}
